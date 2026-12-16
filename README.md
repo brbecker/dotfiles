@@ -26,3 +26,34 @@
 
 2. Initialize chezmoi from my github dotfiles repo
   - `chezmoi init brbecker [--apply]`
+
+## Machine roles
+
+Run `chezmoi init` in an existing checkout to refresh roles after changing
+the rules in `.chezmoi.yaml.tmpl`. Check them before running `chezmoi apply`.
+
+```sh
+chezmoi execute-template '{{ .roles | toJson }}'
+```
+
+| Machine | Roles |
+| --- | --- |
+| MacBook G0WLQLP7N6 | work, macbook |
+| Windows BSCPV3347858404 | work, parallels |
+| Ubuntu WSL1 | work, wsl, wsl1 |
+| RHEL uapp5155s | work, rhel |
+| Ubuntu WSL2 | home, wsl, wsl2 |
+| Ubuntu k8scp1, k8scp2, k8scp3 | home, kubernetes |
+
+Ubuntu kernel releases containing `microsoft-standard` indicate WSL2.
+Other releases containing `microsoft` are treated as WSL1. Check the rules
+before using a custom kernel or adding machines with different roles.
+
+Unmatched systems get an empty list.
+
+Use `{{ if has "work" .roles }}…{{ end }}` for shared work settings.
+Keep OS checks for platform-specific commands and paths.
+
+## TODO:
+
+- Populate SSH private keys from sources other than KeePass (e.g. Bitwarden)
