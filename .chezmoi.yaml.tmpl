@@ -1,10 +1,33 @@
+{{- $host := first (splitList "." (lower .chezmoi.hostname)) -}}
+{{- $roles := list -}}
+{{- if and (eq .chezmoi.os "darwin") (eq $host "g0wlqlp7n6") -}}
+  {{- $roles = list "work" "macbook" -}}
+{{- else if and (eq .chezmoi.os "windows") (eq $host "bscpv3347858404") -}}
+  {{- $roles = list "work" "parallels" -}}
+{{- else if eq .chezmoi.os "linux" -}}
+  {{- $release := lower .chezmoi.kernel.osrelease -}}
+  {{- if eq $host "uapp5155s" -}}
+    {{- $roles = list "work" "rhel" -}}
+  {{- else if eq .chezmoi.osRelease.id "ubuntu" -}}
+    {{- if contains "microsoft-standard" $release -}}
+      {{- $roles = list "home" "wsl" "wsl2" -}}
+    {{- else if contains "microsoft" $release -}}
+      {{- $roles = list "work" "wsl" "wsl1" -}}
+    {{- else if eq $host "k8scp1" "k8scp2" "k8scp3" -}}
+      {{- $roles = list "home" "kubernetes" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+data:
+  roles: {{ $roles | toJson }}
+
 edit:
   command: code
   args:
   - --wait
   apply: true
 
-{{ if eq .chezmoi.hostname "G0WLQLP7N6" -}}
+{{ if has "macbook" $roles -}}
 keepassxc:
   database: /Users/bbecke01/KeePassXC/Passwords.kdbx
 {{ end -}}

@@ -39,9 +39,16 @@
     ff = yes
 
 # Personal github account
+{{ if has "rhel" (get . "roles" | default list) -}}
+# BSC hosts don't allow SSH:22 to github.com
+[url "https://github.com/brbecker/"]
+    insteadOf = git@github.com:brbecker/
+    insteadOf = git@brbecker-github:brbecker/
+{{- else }}
 [url "git@brbecker-github:brbecker/"]
     insteadOf = git@github.com:brbecker/
     insteadOf = https://github.com/brbecker/
+{{- end }}
 
 # Force SSH for BSC Bitbucket URLs
 [url "git@bbecke01-bitbucket:blueshieldca/"]
