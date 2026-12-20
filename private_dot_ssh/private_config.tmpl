@@ -49,7 +49,11 @@ Host brbecker-github
   PreferredAuthentications publickey
   IdentitiesOnly yes
   AddKeysToAgent yes
+{{ if has "work" (get . "roles" | default list) }}
   IdentityFile ~/.ssh/id_ed25519.brbecker-github.20261012
+{{ else if eq (first (splitList "." (lower .chezmoi.hostname))) "laptop-0ugbgo5n" }}
+  IdentityFile ~/.ssh/id_ed25519_rog_strix
+{{- end }}
 
 # Host github.com
 #   IdentityFile /home/bbecke01/.ssh/id_ed25519.github_BSCWL306830
