@@ -1,0 +1,17 @@
+{{- if (and (eq .chezmoi.os "linux" ) (eq .chezmoi.osRelease.id "rhel")) -}}
+#!/bin/bash
+set -euo pipefail
+
+{{ range .packages.rhel.dnf -}}
+sudo dnf -y install {{ . | quote }}
+{{ end }}
+{{ range (get .packages.rhel.script "init" | default list) -}}
+{{ . }}
+{{ end }}
+{{ range .packages.rhel.script.packages -}}
+echo "Installing {{ get . "package" }} ..."
+{{ range (get . "commands" | default list) -}}
+{{ . }}
+{{ end }}
+{{ end -}}
+{{ end -}}

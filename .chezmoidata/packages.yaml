@@ -20,6 +20,69 @@ packages:
       - keepassxc
       - visual-studio-code
       - webex
+  rhel:
+    dnf:
+      # - bash-completion
+      # - curl # already present
+      # - git # already present
+      # - zsh
+    script:
+      init:
+        - mkdir -p ~/.local/bin
+        - tmpdir=$(mktemp -d) || exit 1
+        # - trap 'rm -rf -- "$tmpdir"' EXIT
+      packages:
+        # RHEL 8 comes with glibc 2.28, but bat requires at least 2.29. I don't want to update this on my own.
+        # - package: bat (better cat)
+        #   commands:
+        #     - release=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sharkdp/bat/releases/latest) || exit 1
+        #     - tag=${release##*/}
+        #     - archive="bat-$tag-x86_64-unknown-linux-gnu"
+        #     - curl -fsSL "https://github.com/sharkdp/bat/releases/download/$tag/$archive.tar.gz"
+        #       | tar -xz --strip-components=1 -C ~/.local/bin "$archive/bat"
+        - package: eza (better ls)
+          commands:
+            - curl -fsSL https://github.com/eza-community/eza/releases/latest/download/eza_x86_64-unknown-linux-gnu.tar.gz
+              | tar -xz -C ~/.local/bin ./eza
+        - package: fd (better find)
+          commands:
+            - release=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/sharkdp/fd/releases/latest) || exit 1
+            - tag=${release##*/}
+            - archive="fd-$tag-x86_64-unknown-linux-gnu"
+            - curl -fsSL "https://github.com/sharkdp/fd/releases/download/$tag/$archive.tar.gz"
+              | tar -xz --strip-components=1 -C ~/.local/bin "$archive/fd"
+        - package: fzf (fuzzy finder)
+          commands:
+            - echo "tmpdir is ${tmpdir} "
+            - git clone --depth 1 https://github.com/junegunn/fzf.git ${tmpdir}/fzf
+            - ${tmpdir}/fzf/install --bin
+            # NOTE: There are also fzf-preview.sh and fzf-tmux commands available in the package (2026-12-17). Might want them later.
+            # NOTE: install script will create symlink if it finds fzf already on PATH. Not certain if the version is checked. Only mv if not a symlink.
+            - |
+              if [[ ! -L ${tmpdir}/fzf/bin/fzf ]]; then
+                mv ${tmpdir}/fzf/bin/fzf ~/.local/bin/
+              else
+                echo "  - Keeping existing fzf found on PATH"
+              fi
+        - package: jq (json processor)
+          commands:
+            - curl -fsSL https://github.com/stedolan/jq/releases/latest/download/jq-linux64
+              -o ~/.local/bin/jq
+            - chmod +x ~/.local/bin/jq
+        - package: rg (ripgrep, better grep)
+          commands:
+            - release=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/BurntSushi/ripgrep/releases/latest) || exit 1
+            - tag=${release##*/}
+            - archive="ripgrep-$tag-x86_64-unknown-linux-musl"
+            - curl -fsSL "https://github.com/BurntSushi/ripgrep/releases/download/$tag/$archive.tar.gz"
+              | tar -xz --strip-components=1 -C ~/.local/bin "$archive/rg"
+        - package: starship
+          commands:
+            - curl -fsSL https://starship.rs/install.sh | sh -s -- --bin-dir ~/.local/bin --yes
+        - package: zoxide (better cd)
+          commands:
+            - curl -fsSL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh
+              | bash -s -- --bin-dir ~/.local/bin
   ubuntu:
     # TODO: how to install Fira Code Nerd Font on Ubuntu?
     apt: # apt packages
