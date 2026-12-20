@@ -1,15 +1,21 @@
 {{- if (and (eq .chezmoi.os "linux" ) (eq .chezmoi.osRelease.id "ubuntu")) -}}
 #!/bin/bash
 
+{{ if .packages.ubuntu.apt }}
 sudo apt update
+sudo apt -y install {{ .packages.ubuntu.apt | join " " }}
+{{ end -}}
 
-{{ range .packages.ubuntu.apt -}}
-sudo apt -y install {{ . | quote }}
-{{ end }}
+{{- if .packages.ubuntu.snap.classic }}
 {{ range .packages.ubuntu.snap.classic -}}
 sudo snap install {{ . | quote }} --classic
 {{ end }}
+{{ end }}
+
+{{- if .packages.ubuntu.snap.new }}
 {{ range .packages.ubuntu.snap.new -}}
 sudo snap install {{ . | quote }}
 {{ end -}}
+{{ end -}}
+
 {{ end -}}

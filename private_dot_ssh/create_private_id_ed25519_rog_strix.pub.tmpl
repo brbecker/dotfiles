@@ -1,0 +1,3 @@
+{{- if eq (first (splitList "." (lower .chezmoi.hostname))) "laptop-0ugbgo5n" -}}
+{{- (bitwarden "item" "id_ed25519_rog_strix").sshKey.publicKey -}}
+{{ end -}}

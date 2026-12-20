@@ -30,6 +30,7 @@ packages:
       - fzf
       - git
       - jq
+      - keychain
       - ripgrep
       - starship
       - zoxide
@@ -39,4 +40,6 @@ packages:
         - astral-uv
         # - chezmoi
         - gh
+        - helm
       new: # snap packages without --classic
+        - bw

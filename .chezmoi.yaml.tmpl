@@ -31,3 +31,8 @@ edit:
 keepassxc:
   database: /Users/bbecke01/KeePassXC/Passwords.kdbx
 {{ end -}}
+
+{{- if eq (first (splitList "." (lower .chezmoi.hostname))) "laptop-0ugbgo5n" -}}
+bitwarden:
+  unlock: auto
+{{ end -}}
