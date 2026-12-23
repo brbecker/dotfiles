@@ -35,6 +35,13 @@
 2. Initialize chezmoi from my github dotfiles repo
   - `chezmoi init brbecker [--apply]`
 
+## Windows
+
+Nothing is applied on Windows yet. Existing dotfiles and install scripts are
+for Linux and macOS, and `.chezmoiignore.tmpl` skips them on Windows. Add new
+Unix-only targets to the list there. Remove an entry to start managing that
+target on Windows.
+
 ## Machine roles
 
 Run `chezmoi init` in an existing checkout to refresh roles after changing
