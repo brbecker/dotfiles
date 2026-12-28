@@ -1,1 +1,30 @@
 README.md
+
+{{ if eq .chezmoi.os "windows" -}}
+# Everything below is for Linux and macOS only. Add new Unix-only targets here
+# so they don't get applied on Windows. Use target paths, not source names.
+
+# Shell
+.bash_logout
+.bash_profile
+.bashrc
+.config/zsh
+.profile
+.zprofile
+.zshenv
+
+# Git
+.config/git
+.gitconfig
+
+# SSH
+.ssh
+
+# Editor
+.editorconfig
+
+# Package install scripts
+darwin-install-packages.sh
+rhel-install-packages.sh
+ubuntu-install-packages.sh
+{{ end -}}
