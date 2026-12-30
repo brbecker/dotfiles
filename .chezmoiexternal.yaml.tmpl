@@ -15,3 +15,12 @@
 #   url: https://github.com/romkatv/powerlevel10k/archive/v1.15.0.tar.gz
 #   exact: true
 #   stripComponents: 1
+{{ if eq .chezmoi.os "linux" -}}
+.local/share/fonts/FiraCode:
+  type: archive
+  url: https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FiraCode.tar.xz
+  exact: true
+  refreshPeriod: 168h
+  include:
+    - "*.ttf"
+{{- end -}}

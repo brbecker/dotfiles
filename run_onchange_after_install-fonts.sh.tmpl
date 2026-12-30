@@ -1,0 +1,9 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+# .chezmoiexternal.yaml.tmpl hash: {{ include ".chezmoiexternal.yaml.tmpl" | sha256sum }}
+# NOTE: Using Homebrew on MacOS to install the fonts, which are automatically discovered. 
+
+if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f "$HOME/.local/share/fonts"
+fi
+{{ end -}}
