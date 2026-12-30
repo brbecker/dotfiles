@@ -1,3 +1,4 @@
-{{- if eq (first (splitList "." (lower .chezmoi.hostname))) "laptop-0ugbgo5n" -}}
+{{- $host := first (splitList "." (lower .chezmoi.hostname)) -}}
+{{- if has $host (list "laptop-0ugbgo5n" "mint-gl503vd") -}}
 {{- (bitwarden "item" "id_ed25519_rog_strix").sshKey.publicKey -}}
 {{ end -}}

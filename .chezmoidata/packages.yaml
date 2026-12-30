@@ -20,6 +20,59 @@ packages:
       - keepassxc
       - visual-studio-code
       - webex
+  linuxmint:
+    init:
+      # Set up temporary directory and ensure cleanup on exit
+      - mkdir -p ~/.local/bin
+      - tmpdir=$(mktemp -d) || exit 1
+      - trap 'rm -rf -- "$tmpdir"' EXIT
+
+      # Ensure apt keyring and sources directories exist
+      - sudo mkdir -p -m 755 /etc/apt/keyrings
+      - sudo mkdir -p -m 755 /etc/apt/sources.list.d
+
+      # Add key and source for github cli repo, if necessary
+      - if [[ ! -f /etc/apt/keyrings/githubcli-archive-keyring.gpg ]]; then
+          curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg |
+            sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg;
+        fi
+      - if [[ ! -f /etc/apt/sources.list.d/github-cli.list ]]; then
+          echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg]"
+            "https://cli.github.com/packages stable main" |
+            sudo tee /etc/apt/sources.list.d/github-cli.list;
+        fi
+    apt: # apt packages
+      # TODO: how to install Fira Code Nerd Font on Linux Mint?
+      - bat # installs bat as batcat
+      - curl
+      - eza
+      - fd-find # installs fd as fdfind
+      - fzf
+      - gh
+      - git
+      - jq
+      - keychain
+      - ripgrep
+      - zoxide
+      - zsh
+    script:
+      packages:
+        - package: bitwarden
+          commands:
+            - curl -fsSL -o ${tmpdir}/bitwarden-cli.zip "https://bitwarden.com/download/?app=cli&platform=linux"
+            - unzip -o ${tmpdir}/bitwarden-cli.zip -d ~/.local/bin
+            - chmod 755 ~/.local/bin/bw
+        - package: helm
+          commands:
+            # Runs sudo commands internally
+            - curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
+        - package: starship
+          commands:
+            - curl -fsSL https://starship.rs/install.sh | sh -s -- --bin-dir ~/.local/bin --yes
+        - package: uv
+          commands:
+            - curl -fsSL https://astral.sh/uv/install.sh |
+              env UV_NO_MODIFY_PATH=1 sh
   rhel:
     dnf:
       # - bash-completion

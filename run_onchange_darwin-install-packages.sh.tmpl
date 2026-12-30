@@ -3,13 +3,14 @@
 
 brew bundle --file=/dev/stdin <<EOF
 {{ range .packages.darwin.taps -}}
-tap {{ . | quote }}
+  tap {{ . | quote }}
 {{ end }}
 {{ range .packages.darwin.brews -}}
-brew {{ . | quote }}
+  brew {{ . | quote }}
 {{ end }}
 {{ range .packages.darwin.casks -}}
-cask {{ . | quote }}
+  cask {{ . | quote }}
 {{ end -}}
 EOF
+
 {{ end -}}

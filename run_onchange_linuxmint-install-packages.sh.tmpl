@@ -1,0 +1,29 @@
+{{- if (and (eq .chezmoi.os "linux" ) (eq .chezmoi.osRelease.id "linuxmint")) -}}
+{{- $pkgs := get .packages .chezmoi.osRelease.id -}}
+#!/bin/bash
+set -euo pipefail
+set -v
+
+{{ if hasKey $pkgs "init" }}
+  echo "Initializing ..."
+  {{ range (get $pkgs "init" | default list) -}}
+    {{ . }}
+  {{ end }}
+{{ end }}
+
+{{ if hasKey $pkgs "apt" }}
+  echo "Installing apt packages ..."
+  sudo apt update
+  sudo apt -y install {{ $pkgs.apt | join " " }}
+{{ end -}}
+
+{{ if hasKey $pkgs "script" }}
+  {{ range $pkgs.script.packages -}}
+    echo "Installing {{ get . "package" }} ..."
+    {{ range (get . "commands" | default list) -}}
+      {{ . }}
+    {{ end }}
+  {{ end -}}
+{{ end -}}
+
+{{ end -}}

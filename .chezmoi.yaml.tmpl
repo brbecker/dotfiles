@@ -16,6 +16,10 @@
     {{- else if eq $host "k8scp1" "k8scp2" "k8scp3" -}}
       {{- $roles = list "home" "kubernetes" -}}
     {{- end -}}
+  {{- else if eq .chezmoi.osRelease.id "linuxmint" -}}
+    {{- if eq $host "mint-gl503vd" -}}
+      {{- $roles = list "home" "linuxmint" -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 data:

@@ -19,6 +19,7 @@ Host *
 
 ##### Host specific entries here
 
+{{ if has "work" (get . "roles" | default list) }}
 Host bitbucket.org
   HostName ssh.bitbucket.org
   User git
@@ -26,13 +27,17 @@ Host bitbucket.org
   IdentitiesOnly yes
   AddKeysToAgent yes
   IdentityFile ~/.ssh/id_ed25519.bsc_bitbucket_2023-02-03
+{{- end }}
 
+{{ if has "work" (get . "roles" | default list) }}
 # Host bitbucket-bsc
 #   HostName bitbucket.org
 #   User git
 #   IdentityFile C:/Users/bbecke01/.ssh/id_ed25519.bsc_bitbucket_2023-02-03
 #   IdentitiesOnly yes
+{{- end }}
 
+{{ if has "work" (get . "roles" | default list) }}
 # Work Bitbucket account
 Host bbecke01-bitbucket
   HostName ssh.bitbucket.org
@@ -41,6 +46,7 @@ Host bbecke01-bitbucket
   IdentitiesOnly yes
   AddKeysToAgent yes
   IdentityFile ~/.ssh/id_ed25519.bsc_bitbucket_2023-02-03
+{{- end }}
 
 # Personal github account
 Host brbecker-github
@@ -67,6 +73,7 @@ Host brbecker-github
 #     IdentityFile ~/.ssh/lfclass-20261005.pem
 #     User ubuntu
 
+{{ if has "work" (get . "roles" | default list) }}
 #############################
 # BSC specific host entries #
 #############################
@@ -160,3 +167,4 @@ Host vradev uapl9189n uapl9190n uapl9191n uapl9194n
     User            root
     # PreferredAuthentications    keyboard-interactive,password
     # PubkeyAuthentication        no
+{{- end }}

@@ -1,21 +1,22 @@
 {{- if (and (eq .chezmoi.os "linux" ) (eq .chezmoi.osRelease.id "ubuntu")) -}}
 #!/bin/bash
+set -euo pipefail
 
 {{ if .packages.ubuntu.apt }}
-sudo apt update
-sudo apt -y install {{ .packages.ubuntu.apt | join " " }}
+  sudo apt update
+  sudo apt -y install {{ .packages.ubuntu.apt | join " " }}
 {{ end -}}
 
 {{- if .packages.ubuntu.snap.classic }}
-{{ range .packages.ubuntu.snap.classic -}}
-sudo snap install {{ . | quote }} --classic
-{{ end }}
+  {{ range .packages.ubuntu.snap.classic -}}
+    sudo snap install {{ . | quote }} --classic
+  {{ end }}
 {{ end }}
 
 {{- if .packages.ubuntu.snap.new }}
-{{ range .packages.ubuntu.snap.new -}}
-sudo snap install {{ . | quote }}
-{{ end -}}
+  {{ range .packages.ubuntu.snap.new -}}
+    sudo snap install {{ . | quote }}
+  {{ end -}}
 {{ end -}}
 
 {{ end -}}
