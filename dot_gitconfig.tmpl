@@ -38,23 +38,27 @@
 [pull]
     ff = yes
 
+{{ if has "work" (get . "roles" | default list) -}}
 # Personal github account
-{{ if or (has "rhel" (get . "roles" | default list)) (has "home" (get . "roles" | default list)) -}}
+    {{- if has "rhel" (get . "roles" | default list) -}}
 # BSC hosts don't allow SSH:22 to github.com
 [url "https://github.com/brbecker/"]
     insteadOf = git@github.com:brbecker/
     insteadOf = git@brbecker-github:brbecker/
-{{- else }}
+    {{- else }}
 [url "git@brbecker-github:brbecker/"]
     insteadOf = git@github.com:brbecker/
     insteadOf = https://github.com/brbecker/
+    {{- end -}}
 {{- end }}
 
+{{- if has "work" (get . "roles" | default list) -}}
 # Force SSH for BSC Bitbucket URLs
 [url "git@bbecke01-bitbucket:blueshieldca/"]
     insteadOf = git@ssh.bitbucket.org:blueshieldca/
     insteadOf = git@bitbucket.org:blueshieldca/
     insteadOf = https://user-hjzHUfB4QVaFRYlxwYRqvA@bitbucket.org/blueshieldca/
+{{- end }}
 
 # Most of the user configuration set via the includeIfs below
 [user]
