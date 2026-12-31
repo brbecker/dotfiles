@@ -1,0 +1,22 @@
+{{- if eq .chezmoi.os "darwin" "linux" -}}
+{{- $commands := list "kubectl" "helm" "flux" -}}
+#!/bin/sh
+set -eu
+
+# Binary hashes, rendered by chezmoi:
+{{- range $commands }}
+# {{ . }}: {{ output "shasum" "-a" "256" (lookPath .) -}}
+{{- end }}
+
+functions_dir="$HOME/.config/share/zsh/functions"
+mkdir -p "$functions_dir"
+
+for cmd in {{ range $i, $cmd := $commands }}{{ if $i }} {{ end }}{{ $cmd }}{{- end }}; do
+  if command -v ${cmd} >/dev/null 2>&1; then
+    tmp_file="$functions_dir/_${cmd}.tmp"
+    "$cmd" completion zsh > "$tmp_file"
+    mv "$tmp_file" "$functions_dir/_${cmd}"
+  fi
+done
+
+{{- end }}

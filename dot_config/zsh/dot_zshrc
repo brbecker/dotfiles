@@ -22,6 +22,14 @@ setopt NOBEEP
 setopt NUMERIC_GLOB_SORT  # sort file10 after file9, not after file1
 
 # =========================================================
+# Shell functions
+# =========================================================
+
+zsh_functions="${HOME}/.config/zsh/functions"
+mkdir -p "$zsh_functions"
+fpath=("$zsh_functions" $fpath)
+
+# =========================================================
 # Smart directory navigation & lf
 # =========================================================
 
@@ -49,6 +57,13 @@ zstyle ':completion:*' menu select
 # Make completion case-insensitive
 # Example: "doc" can complete to "Documents"
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # lowercase input matches upper and lower
+
+# Add completion for installed commands
+for cmd in chezmoi flux helm kubectl; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    source <("$cmd" completion zsh)
+  fi
+done
 
 # =========================================================
 # Fuzzy finder
