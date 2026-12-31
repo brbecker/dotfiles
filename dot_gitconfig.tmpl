@@ -39,7 +39,7 @@
     ff = yes
 
 # Personal github account
-{{ if has "rhel" (get . "roles" | default list) -}}
+{{ if or (has "rhel" (get . "roles" | default list)) (has "home" (get . "roles" | default list)) -}}
 # BSC hosts don't allow SSH:22 to github.com
 [url "https://github.com/brbecker/"]
     insteadOf = git@github.com:brbecker/
