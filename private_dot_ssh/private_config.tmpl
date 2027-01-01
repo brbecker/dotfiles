@@ -17,6 +17,10 @@ Host *
   # ControlPath  ~/.ssh/sockets/%r@%h-%p
   # ControlPersist  600
 
+  # Keys
+  AddKeysToAgent yes
+  UseKeychain yes
+
 ##### Host specific entries here
 
 {{ if has "work" (get . "roles" | default list) }}
@@ -25,7 +29,6 @@ Host bitbucket.org
   User git
   PreferredAuthentications publickey
   IdentitiesOnly yes
-  AddKeysToAgent yes
   IdentityFile ~/.ssh/id_ed25519.bsc_bitbucket_2023-02-03
 {{- end }}
 
@@ -44,7 +47,6 @@ Host bbecke01-bitbucket
   User git
   PreferredAuthentications publickey
   IdentitiesOnly yes
-  AddKeysToAgent yes
   IdentityFile ~/.ssh/id_ed25519.bsc_bitbucket_2023-02-03
 {{- end }}
 
@@ -54,7 +56,6 @@ Host brbecker-github
   User git
   PreferredAuthentications publickey
   IdentitiesOnly yes
-  AddKeysToAgent yes
 {{ if has "work" (get . "roles" | default list) }}
   IdentityFile ~/.ssh/id_ed25519.brbecker-github.20261012
 {{ else if eq (first (splitList "." (lower .chezmoi.hostname))) "laptop-0ugbgo5n" }}
